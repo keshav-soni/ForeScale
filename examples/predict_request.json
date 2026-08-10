@@ -1,0 +1,54 @@
+{
+  "min_replicas": 1,
+  "max_replicas": 20,
+  "metrics": [
+    {
+      "timestamp": "2026-01-01T12:00:00Z",
+      "cpu_utilization": 48.2,
+      "memory_utilization": 51.1,
+      "requests_per_second": 320.4,
+      "p95_latency_ms": 88.5,
+      "current_replicas": 4
+    },
+    {
+      "timestamp": "2026-01-01T12:01:00Z",
+      "cpu_utilization": 52.0,
+      "memory_utilization": 52.3,
+      "requests_per_second": 352.0,
+      "p95_latency_ms": 92.1,
+      "current_replicas": 4
+    },
+    {
+      "timestamp": "2026-01-01T12:02:00Z",
+      "cpu_utilization": 57.6,
+      "memory_utilization": 54.0,
+      "requests_per_second": 390.5,
+      "p95_latency_ms": 101.7,
+      "current_replicas": 4
+    },
+    {
+      "timestamp": "2026-01-01T12:03:00Z",
+      "cpu_utilization": 63.9,
+      "memory_utilization": 56.8,
+      "requests_per_second": 432.8,
+      "p95_latency_ms": 118.4,
+      "current_replicas": 4
+    },
+    {
+      "timestamp": "2026-01-01T12:04:00Z",
+      "cpu_utilization": 69.7,
+      "memory_utilization": 59.1,
+      "requests_per_second": 480.2,
+      "p95_latency_ms": 136.9,
+      "current_replicas": 5
+    },
+    {
+      "timestamp": "2026-01-01T12:05:00Z",
+      "cpu_utilization": 74.4,
+      "memory_utilization": 61.5,
+      "requests_per_second": 525.7,
+      "p95_latency_ms": 158.2,
+      "current_replicas": 5
+    }
+  ]
+}
