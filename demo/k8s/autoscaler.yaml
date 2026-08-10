@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rf-autoscaler
+  labels:
+    app: rf-autoscaler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rf-autoscaler
+  template:
+    metadata:
+      labels:
+        app: rf-autoscaler
+    spec:
+      serviceAccountName: rf-autoscaler
+      containers:
+        - name: autoscaler
+          image: rf-autoscaler:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - autoscaler/controller.py
+            - --mode
+            - kubernetes
+            - --predictor-url
+            - http://rf-predictor:8000
+            - --deployment
+            - demo-api
+            - --namespace
+            - default
+            - --sync-period-seconds
+            - "15"
+            - --min-replicas
+            - "1"
+            - --max-replicas
+            - "12"

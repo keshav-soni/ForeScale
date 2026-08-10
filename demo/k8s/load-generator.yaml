@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: demo-load-generator
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load
+          image: curlimages/curl:8.9.1
+          command:
+            - sh
+            - -c
+            - |
+              end=$((SECONDS+300))
+              while [ $SECONDS -lt $end ]; do
+                for i in $(seq 1 50); do
+                  curl -s "http://demo-api/work?iterations=220000" >/dev/null &
+                done
+                wait
+                sleep 1
+              done
+  backoffLimit: 0
